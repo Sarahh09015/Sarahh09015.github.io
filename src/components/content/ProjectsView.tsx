@@ -40,8 +40,8 @@ export const ProjectsView: React.FC = () => {
       icon: 'fa-solid fa-desktop',
       tech: ['React 18', 'TypeScript', 'Vite', 'Vanilla CSS', 'HTML5'],
       description: 'A premium, single-page scrollable developer portfolio styled after vintage Macintosh and Windows 1.0 desktop interfaces, featuring interactive retro games, calculators, and animation themes.',
-      github: 'https://github.com/Sarahh09015',
-      demo: 'https://github.com/Sarahh09015',
+      github: 'https://github.com/Sarahh09015/Sarahh09015.github.io',
+      demo: 'https://github.com/Sarahh09015/Sarahh09015.github.io',
       details: 'Built with React and structured CSS variables. Features complex CSS keyframe animations (autumn falling leaves, spring petals), state-driven custom calculators, and CPU-opponent Tic-Tac-Toe.'
     },
     {
