@@ -1,0 +1,412 @@
+/* ==========================================================================
+   DESIGN TOKENS & PALETTE (LIGHT THEME - VINTAGE ROSE PINK)
+   ========================================================================== */
+:root {
+  --bg-desktop: #FAF6F0;          /* Warm vintage paper cream desktop */
+  --window-frame: #F0ECE4;        /* Soft cream gray window frame */
+  --window-bg: #FCFAF7;           /* Pure paper cream content cards */
+  --scroll-track: #EFE9E0;        /* Scrollbar track */
+  
+  --text-main: #2E2528;           /* Bold slate charcoal */
+  --text-muted: #7C6E72;          /* Muted desaturated rose-slate */
+  --text-white: #FFFFFF;
+  
+  --border-color: #2E2528;        /* Bold outline border color */
+  --shadow-color: #2E2528;        /* Solid retro offset shadow */
+  --shadow-inner-color: rgba(46, 37, 40, 0.08);
+  
+  --title-bar-active: linear-gradient(90deg, #D49DB4 0%, #A6758E 100%); /* Dusty Rose gradient */
+  --title-bar-inactive: #DFD7D1;
+  
+  --accent-color: #D49DB4;        /* Sweet cherry blossom rose pink */
+  --accent-hover: #C0889E;
+  
+  --taskbar-bg: #F0ECE4;
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-code: 'Fira Code', monospace;
+  
+  --crt-opacity: 0.02;
+}
+
+/* ==========================================================================
+   COZY COFFEE DARK THEME PALETTE (CARAMEL ORANGE)
+   ========================================================================== */
+.theme-dark {
+  --bg-desktop: #1C100A;          /* Cozy dark espresso bean brown */
+  --window-frame: #2E1C14;        /* Roasted mocha brown window frame */
+  --window-bg: #160A06;           /* Deep espresso cup dark brown */
+  --scroll-track: #22140D;
+  
+  --text-main: #FAF0E6;           /* Creamy latte froth white */
+  --text-muted: #BD9E90;          /* Soft cinnamon chocolate brown */
+  --text-white: #FFFFFF;
+  
+  --border-color: #FAF0E6;        /* Froth white outlines */
+  --shadow-color: #FAF0E6;        /* Solid offset block shadow */
+  --shadow-inner-color: rgba(250, 240, 230, 0.08);
+  
+  --title-bar-active: linear-gradient(90deg, #8E4E30 0%, #4D2513 100%); /* Roast coffee gradient */
+  --title-bar-inactive: #3F2D24;
+  
+  --accent-color: #DF7E4B;        /* Autumn caramel orange */
+  --accent-hover: #C66B3B;
+  
+  --taskbar-bg: #2E1C14;
+  
+  --crt-opacity: 0.04;
+
+  /* Cozy Bookstore Background backdrop texture */
+  background-image: linear-gradient(rgba(28, 16, 10, 0.9), rgba(22, 10, 6, 0.93)), url('./assets/pixel_coffee_bookstore.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================================================
+   GLOBAL LAYOUT & CORE COMPONENT STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-desktop);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Sticky Navbar Container */
+.navbar-container {
+  position: sticky;
+  top: 0;
+  height: 60px;
+  width: 100%;
+  background: var(--taskbar-bg);
+  border-bottom: 2px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  z-index: 1000;
+}
+
+/* Brand container containing your avatar logo */
+.navbar-brand {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* Your Circular Profile Photo avatar on the top-left */
+.navbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  object-fit: cover;
+  display: block;
+}
+
+.navbar-links {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-link {
+  text-decoration: none;
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.navbar-link:hover {
+  color: var(--accent-color);
+}
+
+/* Responsive Navbar screen wrap */
+@media (max-width: 768px) {
+  .navbar-links {
+    gap: 14px;
+  }
+  .navbar-link {
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   RETRO SKEUOMORPHIC STYLING UTILITIES
+   ========================================================================== */
+/* Outset offset shadow border wrapper */
+.bevel-outset {
+  border: 2px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  background: var(--window-frame);
+  border-radius: 8px;
+}
+
+/* Inset shadow border wrapper */
+.bevel-inset {
+  border: 2px solid var(--border-color);
+  background: var(--window-bg);
+  box-shadow: inset 2px 2px 0px var(--shadow-inner-color);
+  border-radius: 6px;
+}
+
+/* Bevel flat clickable button */
+.bevel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  background: var(--window-frame);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.bevel-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+/* Window Box Outline structure */
+.editor-window {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.editor-header {
+  height: 28px;
+  background: var(--title-bar-active);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.editor-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   RETRO SLIDING SWITCH BUTTON STYLES
+   ========================================================================== */
+.theme-switch-wrapper {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--text-main);
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--scroll-track);
+  transition: 0.3s;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: var(--window-frame);
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.slider-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 4px;
+  font-size: 0.7rem;
+}
+
+/* ==========================================================================
+   FALLING LEAVES & PETALS PARTICLE ANIMATIONS
+   ========================================================================== */
+.leaves-container, .petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.leaves-container { display: none; }
+.theme-dark .leaves-container { display: block; }
+.theme-dark .petals-container { display: none; }
+
+.leaf {
+  position: absolute;
+  top: -10%;
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent-color);
+  opacity: 0;
+  border-radius: 50% 0 50% 0;
+  transform: rotate(45deg);
+  animation: fall 10s linear infinite;
+}
+
+.leaf:nth-child(even) {
+  background-color: #C66B3B;
+  border-radius: 0 50% 0 50%;
+}
+
+.petal {
+  position: absolute;
+  top: -10%;
+  width: 14px;
+  height: 14px;
+  background-color: #FFAEC9;
+  opacity: 0;
+  border-radius: 50% 0 50% 0;
+  transform: rotate(30deg);
+  animation: fall-petal 12s linear infinite;
+}
+
+.petal:nth-child(even) {
+  background-color: #F8D3E0;
+  border-radius: 0 50% 0 50%;
+}
+
+@keyframes fall {
+  0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { top: 110%; transform: translateX(100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fall-petal {
+  0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { top: 110%; transform: translateX(80px) rotate(180deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   PROFILE PICTURE CARD (LEFT COLUMN UTILITY)
+   ========================================================================== */
+.profile-window-card {
+  width: 260px;
+  min-width: 260px;
+}
+
+.profile-image-frame {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  height: 280px;
+  border-radius: 6px;
+}
+
+.profile-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION CENTERING & SCROLL TARGET MARGIN
+   ========================================================================== */
+section {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-margin-top: 60px; /* Offset to prevent sticky navbar overlap */
+  padding: 60px 0;
+}
+
+/* Section Title Styling - Pink Gradient Text with Retro Outline Stroke */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: inline-block;
+  background: var(--title-bar-active);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-text-stroke: 1px var(--border-color);
+}
